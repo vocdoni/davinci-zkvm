@@ -22,13 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Log in to Docker Hub
-        if: ${{ inputs.push }}
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
-
       - name: Log in to GHCR
         if: ${{ inputs.push }}
         uses: docker/login-action@v4
@@ -49,9 +42,9 @@ jobs:
           IMAGE_TAG: ${{ inputs.image-tag }}
         run: |
           primary=${IMAGE_TAG//\//-}
-          tags="vocdoni/davinci-zkvm:${primary}"$'\n'"ghcr.io/vocdoni/davinci-zkvm:${primary}"
+          tags="ghcr.io/vocdoni/davinci-zkvm:${primary}"
           if [[ "$primary" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            tags+=$'\n'"vocdoni/davinci-zkvm:latest"$'\n'"ghcr.io/vocdoni/davinci-zkvm:latest"
+            tags+=$'\n'"ghcr.io/vocdoni/davinci-zkvm:latest"
           fi
           {
             echo 'list<<EOF'
