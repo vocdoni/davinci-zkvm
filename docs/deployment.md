@@ -45,10 +45,9 @@ starts skip this. Check the service with `make status`, `make logs` and
 
 ### Published images
 
-Images are published to `ghcr.io/vocdoni/davinci-zkvm` and
-`vocdoni/davinci-zkvm` on Docker Hub. Release tags (`v0.1.0`) publish the
-same tag and move `latest`; branch pushes publish under the branch name
-(`main`). To run a published image instead of building one:
+Images are published to `ghcr.io/vocdoni/davinci-zkvm`. Release tags
+(`v0.1.0`) publish the same tag and move `latest`; branch pushes publish under
+the branch name (`main`). To run a published image instead of building one:
 
 ```bash
 make keys
